@@ -65,8 +65,31 @@ function readStored(): string | null {
   }
 }
 
-/** The saved choice, else the browser's own languages in order, else English. */
+/**
+ * A language the page was opened with — `?lang=pt-BR` on a back-office
+ * invite link, so a shop signs up in its own language from the first
+ * screen. It's saved as the visitor's choice (it has to outlive the trip
+ * to Stripe's checkout and back) and taken off the address, so a later
+ * pick from the language menu isn't overridden by it on reload.
+ */
+function takeLangParam(): Locale | undefined {
+  try {
+    const url = new URL(window.location.href);
+    const requested = find(url.searchParams.get("lang"));
+    if (!url.searchParams.has("lang")) return undefined;
+    url.searchParams.delete("lang");
+    window.history.replaceState(window.history.state, "", url);
+    if (requested) window.localStorage.setItem(STORAGE_KEY, requested.code);
+    return requested;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The link's `?lang=`, else the saved choice, else the browser's own languages in order, else English. */
 export function detectLocale(): Locale {
+  const linked = takeLangParam();
+  if (linked) return linked;
   const stored = find(readStored());
   if (stored) return stored;
   const preferred =
@@ -128,6 +151,15 @@ export function intlLocale(): string {
 
 export function isRtl(): boolean {
   return current.dir === "rtl";
+}
+
+/**
+ * The language for Stripe Elements (the card form): Latin American
+ * Spanish to match the app's, and Brazilian rather than European
+ * Portuguese.
+ */
+export function stripeLocale(): "en" | "pt-BR" | "es-419" | "fr" | "ar" {
+  return current.code === "es" ? "es-419" : current.code;
 }
 
 /** Save the choice and reload into it. */

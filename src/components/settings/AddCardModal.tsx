@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { useAuthStore } from "@/auth/auth-store";
 import { env } from "@/lib/env";
 import { createSetupIntent, recordSetupIntent } from "@/lib/payment-methods-api";
-import { t } from "@/i18n";
+import { stripeLocale, t } from "@/i18n";
 
 /**
  * Module scope on purpose — loadStripe injects Stripe.js into the page
@@ -178,7 +178,8 @@ export function AddCardModal({ open, onClose }: AddCardModalProps) {
             <Elements
               key={clientSecret}
               stripe={stripePromise}
-              options={{ clientSecret, appearance: { theme: "stripe" } }}
+              // The card form's labels and errors in the app's language.
+              options={{ clientSecret, appearance: { theme: "stripe" }, locale: stripeLocale() }}
             >
               <CardForm onDone={onClose} />
             </Elements>

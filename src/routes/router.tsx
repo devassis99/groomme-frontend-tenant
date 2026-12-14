@@ -39,37 +39,45 @@ export const router = createBrowserRouter([
   // the account the moment Stripe's hosted Checkout (an external
   // redirect, not an in-app route) sends the visitor back, and the two
   // steps after it save while signed in. See ReceiptPage.tsx.
-  // An invite link (the BO Plans page's Copy, its Create Payment Link,
-  // or a sales invite). Records the link's plan and goes straight to
-  // /signup below — the same funnel, minus the plan picker. See
-  // JoinPage.tsx.
+  //
+  // All of them share a frame with the language switcher in its corner —
+  // see SignupFrame.tsx.
   {
-    path: "/join/:token",
-    lazy: () => import("@/pages/JoinPage").then((m) => ({ Component: m.default })),
-  },
-  {
-    path: "/signup",
-    lazy: () => import("@/pages/CreateAccountPage").then((m) => ({ Component: m.default })),
-  },
-  {
-    path: "/signup/business",
-    lazy: () => import("@/pages/BusinessDetailsPage").then((m) => ({ Component: m.default })),
-  },
-  {
-    path: "/signup/availability",
-    lazy: () => import("@/pages/StaffAvailabilityPage").then((m) => ({ Component: m.default })),
-  },
-  {
-    path: "/signup/plan",
-    lazy: () => import("@/pages/ChoosePlanPage").then((m) => ({ Component: m.default })),
-  },
-  // Stripe redirects here (success_url — see accounts.service.ts's
-  // createCheckoutSession) once the visitor finishes paying. This is
-  // what actually calls POST /accounts/signup, then shows the receipt —
-  // see ReceiptPage.tsx.
-  {
-    path: "/signup/receipt",
-    lazy: () => import("@/pages/ReceiptPage").then((m) => ({ Component: m.default })),
+    lazy: () => import("@/components/signup/SignupFrame").then((m) => ({ Component: m.default })),
+    children: [
+      // An invite link (the BO Plans page's Copy, its Create Payment Link,
+      // or a sales invite). Records the link's plan and goes straight to
+      // /signup below — the same funnel, minus the plan picker. Its
+      // `?lang=` sets the language (src/i18n). See JoinPage.tsx.
+      {
+        path: "/join/:token",
+        lazy: () => import("@/pages/JoinPage").then((m) => ({ Component: m.default })),
+      },
+      {
+        path: "/signup",
+        lazy: () => import("@/pages/CreateAccountPage").then((m) => ({ Component: m.default })),
+      },
+      {
+        path: "/signup/business",
+        lazy: () => import("@/pages/BusinessDetailsPage").then((m) => ({ Component: m.default })),
+      },
+      {
+        path: "/signup/availability",
+        lazy: () => import("@/pages/StaffAvailabilityPage").then((m) => ({ Component: m.default })),
+      },
+      {
+        path: "/signup/plan",
+        lazy: () => import("@/pages/ChoosePlanPage").then((m) => ({ Component: m.default })),
+      },
+      // Stripe redirects here (success_url — see accounts.service.ts's
+      // createCheckoutSession) once the visitor finishes paying. This is
+      // what actually calls POST /accounts/signup, then shows the receipt —
+      // see ReceiptPage.tsx.
+      {
+        path: "/signup/receipt",
+        lazy: () => import("@/pages/ReceiptPage").then((m) => ({ Component: m.default })),
+      },
+    ],
   },
   // The old last step of signup ("You're all set" with the receipt). The
   // receipt now comes straight after payment and signup ends on the

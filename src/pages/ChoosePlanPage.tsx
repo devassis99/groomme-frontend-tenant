@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { LinkedPlanSummary } from "@/components/signup/LinkedPlanSummary";
 import { createCheckoutSession } from "@/lib/accounts-api";
 import { ApiError } from "@/lib/http";
-import { t } from "@/i18n";
+import { getLocale, t } from "@/i18n";
 
 const CYCLES: BillingCycle[] = ["monthly", "quarterly", "biannual", "annual"];
 
@@ -143,6 +143,8 @@ function LinkedPlanCheckout({ token }: { token: string }) {
         signupLinkToken: token,
         email: workEmail || undefined,
         ownerName: fullName || undefined,
+        // Stripe's page in the language they're signing up in.
+        locale: getLocale().code,
       });
       window.location.href = session.url;
     } catch (err) {
@@ -298,6 +300,7 @@ function PlanPicker() {
         billingCycle,
         email: workEmail || undefined,
         ownerName: fullName || undefined,
+        locale: getLocale().code,
       });
       window.location.href = session.url;
     } catch (err) {

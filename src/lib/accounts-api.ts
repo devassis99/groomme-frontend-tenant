@@ -1,5 +1,6 @@
 import { request } from "./http";
 import type { BillingCycle } from "./sample-data";
+import type { LocaleCode } from "@/i18n";
 
 /**
  * Talks to igroom-backend's /accounts module (see accounts.service.ts) —
@@ -90,6 +91,11 @@ export interface CreateCheckoutSessionPayload {
   billingCycle?: BillingCycle;
   /** A back-office signup link's token — checks out that link's price instead of a picked plan. */
   signupLinkToken?: string;
+  /**
+   * The language the visitor is signing up in. Stripe's Checkout page
+   * opens in it, and the shop's Stripe invoices and receipts use it.
+   */
+  locale?: LocaleCode;
   email?: string;
   /**
    * The owner's name from the account step. Not used for checkout: if
