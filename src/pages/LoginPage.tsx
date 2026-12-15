@@ -151,7 +151,7 @@ export function LoginPage() {
         // No staff account matches this Google identity — this is the
         // login page, not the signup wizard, so send the visitor to sign
         // up rather than silently starting the funnel here.
-        setError(t("No iGroom account found for this Google sign-in yet."));
+        setError(t("No GroomMe account found for this Google sign-in yet."));
       } catch (err) {
         const message =
           err instanceof ApiError || err instanceof Error
@@ -234,7 +234,7 @@ export function LoginPage() {
       <form onSubmit={handleSubmit} className="flex w-[420px] flex-col gap-6">
         <div>
           <h1 className="m-0 mb-1.5 font-sans text-[24px] font-semibold text-tn-ink">
-            {t("Log in to iGroom")}
+            {t("Log in to GroomMe")}
           </h1>
           <p className="m-0 font-sans text-[14px] text-tn-muted-5">
             {t("Welcome back — sign in to manage your shop.")}
@@ -285,7 +285,7 @@ export function LoginPage() {
         </Button>
 
         <p className="m-0 text-center font-sans text-[14px] text-tn-muted-5">
-          {t("Don't have a shop on iGroom yet?")}{" "}
+          {t("Don't have a shop on GroomMe yet?")}{" "}
           <Link to="/signup" className="font-medium text-tn-gold">
             {t("Sign up")}
           </Link>

@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /bookings module (see bookings.service.ts).
+ * Talks to groomme-backend's /bookings module (see bookings.service.ts).
  * Every route requires a bearer token — requireAccountAuth derives
  * accountId from it server-side.
  *
@@ -40,6 +40,18 @@ export interface Booking {
    * "confirmed" appointment until the work is done.
    */
   checkedInAt: string | null;
+  /**
+   * The client's answer to their reminder, about the booking's *current*
+   * time: "confirmed" (they tapped "Yes, I'll be there"), "awaiting_reply"
+   * (a reminder went out and they haven't answered), or null (not asked —
+   * no reminder yet, no email, or the branch has reminders off). Moving
+   * the booking resets it; see the backend's shared/booking-attendance.ts.
+   */
+  attendance: "confirmed" | "awaiting_reply" | null;
+  /** When they confirmed — null unless attendance is "confirmed". */
+  customerConfirmedAt: string | null;
+  /** When the latest reminder about this time went out. */
+  remindedAt: string | null;
   notes: string | null;
   createdAt: string;
   updatedAt: string;

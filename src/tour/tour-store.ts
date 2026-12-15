@@ -112,7 +112,7 @@ export const useTourStore = create<TourState>()(
       resetSeen: () => set({ seen: {}, autoplay: true }),
     }),
     {
-      name: "igroom.tenant.tours.v1",
+      name: "groomme.tenant.tours.v1",
       partialize: (state) => ({ seen: state.seen, autoplay: state.autoplay }),
     },
   ),

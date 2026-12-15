@@ -37,7 +37,7 @@
 export interface GatedRoute {
   /** Route path prefix. A pathname matches it exactly, or as a sub-route (`/settings/staff/roles`). */
   to: string;
-  /** staff_permissions.key the caller must hold — see igroom-backend's DEFAULT_PERMISSIONS. */
+  /** staff_permissions.key the caller must hold — see groomme-backend's DEFAULT_PERMISSIONS. */
   permission: string;
 }
 

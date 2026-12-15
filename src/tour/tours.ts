@@ -43,7 +43,7 @@ export const TOURS: readonly Tour[] = [
     match: ["/dashboard"],
     steps: [
       {
-        title: t("Welcome to iGroom"),
+        title: t("Welcome to GroomMe"),
         body: t(
           "This is the shop's control room: the diary, the walk-in queue, the till, your team and your takings. Here's the thirty-second version.",
         ),
@@ -57,7 +57,7 @@ export const TOURS: readonly Tour[] = [
         placement: "right",
         radius: 10,
         tip: t(
-          "The arrow by the iGroom logo collapses this to icons when you want the screen back.",
+          "The arrow by the GroomMe logo collapses this to icons when you want the screen back.",
         ),
       },
       {
@@ -245,7 +245,7 @@ export const TOURS: readonly Tour[] = [
         anchor: "close-finish",
         title: t("Count and close"),
         body: t(
-          "Enter what's actually in the drawer, and iGroom records the difference against what it expected. Closing locks the day — a correction after that is a new ticket, not an edit.",
+          "Enter what's actually in the drawer, and GroomMe records the difference against what it expected. Closing locks the day — a correction after that is a new ticket, not an edit.",
         ),
         tip: t("Do this before you lock up. A day left open keeps collecting tomorrow's takings."),
       },
@@ -466,7 +466,7 @@ export const TOURS: readonly Tour[] = [
       {
         title: t("Everything else you run on"),
         body: t(
-          "Payments, messaging, accounting, marketing. Connect one and iGroom keeps it fed rather than asking you to copy things between two systems.",
+          "Payments, messaging, accounting, marketing. Connect one and GroomMe keeps it fed rather than asking you to copy things between two systems.",
         ),
       },
       {
@@ -544,7 +544,7 @@ export const TOURS: readonly Tour[] = [
         anchor: "hours-controls",
         title: t("Whose week you're editing"),
         body: t(
-          "Pick the person, and the branch if you run more than one. Travel buffer is the gap iGroom leaves when somebody works at two sites in a day.",
+          "Pick the person, and the branch if you run more than one. Travel buffer is the gap GroomMe leaves when somebody works at two sites in a day.",
         ),
       },
       {
@@ -619,7 +619,7 @@ export const TOURS: readonly Tour[] = [
       {
         title: t("Your subscription"),
         body: t(
-          "What you pay iGroom, the card it comes off, and every invoice so far. Money coming *to* you is on the Payouts screen instead.",
+          "What you pay GroomMe, the card it comes off, and every invoice so far. Money coming *to* you is on the Payouts screen instead.",
         ),
       },
       {
@@ -631,7 +631,7 @@ export const TOURS: readonly Tour[] = [
         anchor: "billing-payment-method",
         title: t("The card on file"),
         body: t(
-          "Kept by our payment provider, never by iGroom — we only ever see the last four digits.",
+          "Kept by our payment provider, never by GroomMe — we only ever see the last four digits.",
         ),
         tip: t(
           "Keep a second card here if you can. A single expired card is the most common reason an account lapses.",

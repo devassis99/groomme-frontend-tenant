@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { ApiError } from "./http";
 
 /**
- * Same tuning as igroom-frontend-bo's src/lib/query-client.ts: staleTime
+ * Same tuning as groomme-frontend-bo's src/lib/query-client.ts: staleTime
  * above 0 so switching between screens that share a query doesn't refetch
  * on every mount, and 401/403/404 skip retries since they're never
  * transient. Nothing queries the network yet (no tenant backend — see

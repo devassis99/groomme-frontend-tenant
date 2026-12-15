@@ -5,6 +5,7 @@ import { StatusPill } from "@/components/ui/StatusPill";
 import { TabButton } from "@/components/ui/TabButton";
 import { PageRange, Pagination } from "@/components/ui/Pagination";
 import { ArrivedDot } from "@/components/calendar/ArrivedDot";
+import { ReplyMark } from "@/components/calendar/ReplyMark";
 import {
   listBookingsPaged,
   updateBooking,
@@ -214,6 +215,7 @@ export function AppointmentListView({
                         <div className="min-w-0 flex-1">
                           <p className="m-0 truncate font-sans text-[14px] font-semibold text-tn-ink">
                             <ArrivedDot checkedInAt={booking.checkedInAt} />
+                            <ReplyMark booking={booking} />
                             {booking.customerName}
                             <span className="font-normal text-tn-muted-5">
                               {" "}

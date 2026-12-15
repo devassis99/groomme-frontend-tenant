@@ -62,7 +62,7 @@
   "Staff set not found for this location",
   "Customer not found for this account",
   "Google Calendar isn't configured on this server — GOOGLE_CLIENT_SECRET and GOOGLE_CALENDAR_REDIRECT_URI are unset",
-  "Google didn't return a refresh token. Remove iGroom from your Google account's third-party access and connect again.",
+  "Google didn't return a refresh token. Remove GroomMe from your Google account's third-party access and connect again.",
   "Google didn't return an access token",
   "No access token in refresh response",
   "Sync token expired — full resync required",

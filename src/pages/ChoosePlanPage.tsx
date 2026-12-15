@@ -65,7 +65,7 @@ function availableCycles(products: CatalogProduct[]): BillingCycle[] {
  * → Availability). Stripe's real hosted Checkout follows this step, then
  * ReceiptPage, which creates the account before Business details — the
  * shop has paid by the time it names itself, so it always ends up with
- * an account. Neither is a numbered step. Plans and prices come from igroom-backend's
+ * an account. Neither is a numbered step. Plans and prices come from groomme-backend's
  * public GET /billing/products (see billing-api.ts) — the same catalog
  * managed from the back office's Plans page, not a hardcoded list. Only
  * prices the admin has marked showOnSignup (per price, so per cycle)

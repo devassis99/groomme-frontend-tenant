@@ -90,12 +90,12 @@ function MenuRow({
 /**
  * Popover triggered by the sidebar's owner identity row (see AppShell.tsx)
  * — matches the reference account-menu screenshot: bold name + email
- * header, an "ORGANIZATION" section (shop name, no switcher — an iGroom
+ * header, an "ORGANIZATION" section (shop name, no switcher — an GroomMe
  * owner belongs to exactly one account, unlike the reference app's
  * multi-org switcher), then action rows.
  *
  * The reference screenshot also has "Become an affiliate" and "Knowledge
- * base" rows, but neither is a real iGroom feature yet, so this only
+ * base" rows, but neither is a real GroomMe feature yet, so this only
  * ships Settings + Sign Out — add rows here once those features exist
  * instead of linking them to nothing.
  *

@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /pos module — the register, the tip split
+ * Talks to groomme-backend's /pos module — the register, the tip split
  * and close of day.
  *
  * Money is integer cents on the wire in both directions and is never

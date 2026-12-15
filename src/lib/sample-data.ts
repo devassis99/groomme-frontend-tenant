@@ -2,8 +2,8 @@ import { t } from "@/i18n";
 /**
  * Every value here is the tenant mockup's own illustrative data (The
  * Gentry Barbershop, Sam Whitfield, Marcus/Devon/Ray, ...) — none of it is
- * live, since igroom-backend has no tenant/shop endpoints yet. Centralized
- * here, the same way igroom-frontend-bo's src/lib/sample-data.ts shares
+ * live, since groomme-backend has no tenant/shop endpoints yet. Centralized
+ * here, the same way groomme-frontend-bo's src/lib/sample-data.ts shares
  * one shop list across Overview and Shops/Accounts, so pages that show the
  * same underlying entity (e.g. Dashboard's "by location" and Settings'
  * Locations list) don't drift from each other.
@@ -230,7 +230,7 @@ export const SERVICES: Service[] = [
 ];
 
 // Customer type + CUSTOMERS sample list used to live here — CustomersPage
-// and CustomerJourneyModal now run on real igroom-backend data instead
+// and CustomerJourneyModal now run on real groomme-backend data instead
 // (see src/lib/customers-api.ts), the same "graduate out of sample-data.ts
 // once a module goes live" step Services/Staff/Locations already went
 // through.
@@ -445,7 +445,7 @@ export const INTEGRATIONS: Integration[] = [
     id: "zapier",
     name: "Zapier",
     icon: "⚡",
-    description: t("Connect iGroom to thousands of other apps and workflows."),
+    description: t("Connect GroomMe to thousands of other apps and workflows."),
     category: "Automation",
     connected: false,
   },
@@ -453,7 +453,7 @@ export const INTEGRATIONS: Integration[] = [
 
 /**
  * Plan/price data itself no longer lives here — ChoosePlanPage renders
- * from igroom-backend's real GET /billing/products catalog (see
+ * from groomme-backend's real GET /billing/products catalog (see
  * src/lib/billing-api.ts) instead, the same one the back office's Plans
  * page manages. This type + label map are the only plan-adjacent pieces
  * still purely illustrative/UI-only: the cadence names themselves are a

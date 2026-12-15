@@ -4,7 +4,7 @@
  * Every value below is lifted directly from Barbershop tenant webapp.dc.html
  * (the Claude Design mockup for this app) rather than approximated — same
  * oklch numbers, same font stack, following the same pattern
- * igroom-frontend-bo used for Backoffice.dc.html. Registered via Tailwind
+ * groomme-frontend-bo used for Backoffice.dc.html. Registered via Tailwind
  * v4's @theme so the app gets first-class utilities (bg-tn-surface,
  * text-tn-ink, font-serif, etc.) instead of scattering raw oklch() calls
  * through components. Re-theming later means editing values here, not

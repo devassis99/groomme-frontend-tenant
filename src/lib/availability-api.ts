@@ -2,7 +2,7 @@ import { request } from "./http";
 import type { Collision } from "./collisions-api";
 
 /**
- * Talks to igroom-backend's /availability module (see
+ * Talks to groomme-backend's /availability module (see
  * availability.service.ts). dayOfWeek is 0 = Sunday .. 6 = Saturday,
  * matching JS Date#getDay(), so the tenant frontend never has to remap
  * it.

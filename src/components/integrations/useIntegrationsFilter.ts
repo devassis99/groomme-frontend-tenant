@@ -13,7 +13,7 @@ import type { Category } from "./CategoryNav";
 /**
  * Which catalogue cards are backed by something real.
  *
- * The catalogue is a statement of intent — it says what iGroom is heading
+ * The catalogue is a statement of intent — it says what GroomMe is heading
  * towards — and that is worth showing. What is not worth showing is a
  * card claiming to be connected when nothing is behind it, which is what
  * this page did: "Connected integrations: 4", four green dots, and no
@@ -27,7 +27,7 @@ const LIVE_PROVIDERS: Record<string, IntegrationProvider> = {
 
 export interface IntegrationCard extends CatalogueEntry {
   /**
-   * Whether iGroom has a provider for this card at all — known from the
+   * Whether GroomMe has a provider for this card at all — known from the
    * map above, without waiting for the API.
    *
    * Separate from `live` because "we don't build this yet" and "we

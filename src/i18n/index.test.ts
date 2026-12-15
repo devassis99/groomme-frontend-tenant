@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { detectLocale } from "./index";
 
-const STORAGE_KEY = "igroom-tenant-locale";
+const STORAGE_KEY = "groomme-tenant-locale";
 
 afterEach(() => {
   window.localStorage.clear();

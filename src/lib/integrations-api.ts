@@ -1,11 +1,11 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /integrations module.
+ * Talks to groomme-backend's /integrations module.
  *
  * The page this backs used to be sample data — a grid of cards with a
  * hardcoded "Connected: 4" and nothing behind any of them. The catalogue
- * is still worth showing (it says what iGroom is heading towards), but
+ * is still worth showing (it says what GroomMe is heading towards), but
  * anything claiming to be connected now has to prove it.
  */
 

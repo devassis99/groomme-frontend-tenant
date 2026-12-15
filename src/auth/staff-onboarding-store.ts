@@ -44,7 +44,7 @@ export const useStaffOnboardingStore = create<StaffOnboardingState>()(
       finish: () => set({ active: false, name: "", needsSignInMethod: false }),
     }),
     {
-      name: "igroom-staff-onboarding",
+      name: "groomme-staff-onboarding",
       storage: createJSONStorage(() => localStorage),
     },
   ),

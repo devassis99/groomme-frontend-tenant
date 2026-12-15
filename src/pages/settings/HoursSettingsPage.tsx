@@ -33,7 +33,7 @@ import { t } from "@/i18n";
  * "Create new availability" (several named schedules per member at one
  * shop, which is a different axis from the per-shop tabs) and the
  * reference's "Active on X events" / "Launch troubleshooter" / "Learn
- * more" controls, which don't correspond to any real iGroom feature.
+ * more" controls, which don't correspond to any real GroomMe feature.
  */
 export function HoursSettingsPage() {
   const accessToken = useAuthStore((s) => s.accessToken);

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { replyLabel } from "@/components/calendar/ReplyMark";
 import { Field, formInputClass, formSelectClass } from "@/components/ui/FormField";
 import { TimePicker } from "@/components/ui/TimePicker";
 import {
@@ -263,6 +264,16 @@ export function AppointmentModal({
                 {checkedInAt && (
                   <StatusPill tone="success">
                     {t("Arrived {{arrivedLabel}}", { arrivedLabel })}
+                  </StatusPill>
+                )}
+                {/*
+                  The client's answer to their reminder — a third fact,
+                  so a third pill. Not shown once they've arrived: being
+                  in the chair answers the question.
+                */}
+                {!checkedInAt && booking.status === "confirmed" && booking.attendance && (
+                  <StatusPill tone={booking.attendance === "confirmed" ? "success" : "gold"}>
+                    {replyLabel(booking)}
                   </StatusPill>
                 )}
               </div>

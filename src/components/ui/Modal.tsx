@@ -20,7 +20,7 @@ interface ModalProps {
 const ANIMATION_MS = 180;
 
 /**
- * Same portal-to-body pattern as igroom-frontend-bo's Modal.tsx — rendering
+ * Same portal-to-body pattern as groomme-frontend-bo's Modal.tsx — rendering
  * in place would center "fixed inset-0" relative to AppShell's scrollable
  * content div instead of the actual viewport.
  *

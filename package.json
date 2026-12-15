@@ -1,8 +1,8 @@
 {
-  "name": "igroom-frontend-tenant",
+  "name": "groomme-frontend-tenant",
   "version": "0.1.0",
   "private": true,
-  "description": "React + TypeScript tenant (shop owner) frontend for igroom",
+  "description": "React + TypeScript tenant (shop owner) frontend for GroomMe",
   "license": "MIT",
   "type": "module",
   "scripts": {

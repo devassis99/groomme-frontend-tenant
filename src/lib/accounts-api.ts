@@ -3,7 +3,7 @@ import type { BillingCycle } from "./sample-data";
 import type { LocaleCode } from "@/i18n";
 
 /**
- * Talks to igroom-backend's /accounts module (see accounts.service.ts) —
+ * Talks to groomme-backend's /accounts module (see accounts.service.ts) —
  * the real signup/login/Google-auth endpoints backing this app's
  * previously mock-only signup funnel and session.
  */
@@ -42,7 +42,7 @@ export type LoginOutcome =
 
 /**
  * Email/password sign-in for a returning owner — POST /accounts/login on
- * igroom-backend (accounts.service.ts's login()). Throws ApiError(401,
+ * groomme-backend (accounts.service.ts's login()). Throws ApiError(401,
  * "Invalid email or password") on a bad credential pair, same shape LoginPage
  * surfaces directly under the form. Returns a real session directly unless
  * the account has 2FA enabled, in which case it returns a

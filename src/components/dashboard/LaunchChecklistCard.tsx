@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 
 /**
  * Dashboard's "Getting Started" card — the Home-page onboarding checklist a
- * shop owner sees while setting iGroom up (services, staff, hours,
+ * shop owner sees while setting GroomMe up (services, staff, hours,
  * payments, reminders, first booking). Stays visible even once every step
  * is done — a finished checklist with everything struck through is itself
  * useful confirmation that the shop is fully live, not just a signal to
@@ -43,7 +43,7 @@ export function LaunchChecklistCard() {
                   "Every setup step is done — clients can find your services, book with your team, and pay online.",
                 )
               : t(
-                  "Finish these steps to turn iGroom into your shop's full booking system — services, staff, payments, and reminders, all in one place.",
+                  "Finish these steps to turn GroomMe into your shop's full booking system — services, staff, payments, and reminders, all in one place.",
                 )}
           </p>
         </div>

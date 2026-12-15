@@ -84,7 +84,7 @@ function ensureInitialized(clientId: string) {
  * `onCredential` fires with the signed ID token JWT every time the
  * visitor completes the flow (the button stays clickable afterwards, so
  * this can fire more than once — e.g. a retry after the caller's own
- * follow-up API call fails). That JWT is what igroom-backend's
+ * follow-up API call fails). That JWT is what groomme-backend's
  * /accounts/google verifies (see google.ts's verifyGoogleIdToken) —
  * never trust its contents client-side, it's only a carrier for the
  * server-side check.

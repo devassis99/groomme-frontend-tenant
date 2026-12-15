@@ -6,6 +6,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { LocationFilterPopover } from "@/components/ui/LocationFilterPopover";
 import { AppointmentModal } from "@/components/calendar/AppointmentModal";
 import { ArrivedDot } from "@/components/calendar/ArrivedDot";
+import { ReplyMark } from "@/components/calendar/ReplyMark";
 import { AppointmentListView } from "@/components/calendar/AppointmentListView";
 import { AddBookingModal } from "@/components/calendar/AddBookingModal";
 import { useAppChrome } from "@/components/layout/AppShell";
@@ -179,7 +180,7 @@ function slotKeyForMinutes(minutes: number): string {
 
 const SLOT_MINUTES = 30;
 
-/** Matches the mockup's T7 / T7-week / T7-month Calendar frames, plus the T7c/d/e appointment modal — now backed by real igroom-backend data instead of hardcoded arrays. */
+/** Matches the mockup's T7 / T7-week / T7-month Calendar frames, plus the T7c/d/e appointment modal — now backed by real groomme-backend data instead of hardcoded arrays. */
 export function CalendarPage() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const { setNavCollapsed } = useAppChrome();
@@ -1610,11 +1611,13 @@ export function CalendarPage() {
                               {isShort ? (
                                 <span className="block truncate">
                                   <ArrivedDot checkedInAt={booking.checkedInAt} />
+                                  <ReplyMark booking={booking} />
                                   {booking.customerName} · {booking.serviceName}
                                 </span>
                               ) : (
                                 <>
                                   <ArrivedDot checkedInAt={booking.checkedInAt} />
+                                  <ReplyMark booking={booking} />
                                   {booking.customerName}
                                   <br />
                                   {booking.serviceName}

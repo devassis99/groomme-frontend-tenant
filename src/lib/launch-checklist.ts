@@ -16,7 +16,7 @@ export interface LaunchChecklistStep {
  * this app's sample-data-driven screens, every `done` flag here is a real
  * derivation over the shared SAMPLE_* arrays rather than a hardcoded true —
  * the same "real interaction, illustrative data" split the rest of the app
- * follows (see sample-data.ts's header comment). Once igroom-backend grows
+ * follows (see sample-data.ts's header comment). Once groomme-backend grows
  * tenant-scoped services/staff/locations/bookings endpoints, these are
  * exactly the booleans a real GET /dashboard/onboarding-status (or
  * equivalent) response would carry — swap the SAMPLE_* reads below for that

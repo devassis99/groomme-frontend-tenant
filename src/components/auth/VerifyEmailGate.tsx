@@ -233,7 +233,7 @@ export function VerifyEmailGate() {
                   <>
                     {t("Enter the 6-digit code we sent to")}{" "}
                     <span className="font-semibold text-tn-ink">{current.email}</span>
-                    {t(". iGroom opens up as soon as it’s verified.")}
+                    {t(". GroomMe opens up as soon as it’s verified.")}
                   </>
                 ) : (
                   t("Checking your account…")

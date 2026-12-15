@@ -14,7 +14,7 @@ function readTicket(): string {
 
 /**
  * The landing point for a back-office support session — the tenant half
- * of the handoff in igroom-backend's modules/support-sessions.
+ * of the handoff in groomme-backend's modules/support-sessions.
  *
  * The ticket arrives in the URL *fragment* (`/support-session#<ticket>`),
  * not the query string, for two reasons: fragments are never sent to the

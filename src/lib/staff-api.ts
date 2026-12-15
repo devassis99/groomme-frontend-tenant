@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /staff module (see staff.service.ts) — the
+ * Talks to groomme-backend's /staff module (see staff.service.ts) — the
  * T12g Staff Management table plus the T12h–l "Add New Member" flow's
  * Profile/Role steps, and now the T10 Staff performance page too (see
  * getStaffPerformance below). Every route requires a bearer token —

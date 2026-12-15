@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /locations module (see locations.service.ts) —
+ * Talks to groomme-backend's /locations module (see locations.service.ts) —
  * T12d's Locations settings page (list/add/edit) plus the location picker
  * on Staff Management's Add/Edit Member flows. Every route requires a
  * bearer token — requireAccountAuth derives accountId server-side, same
@@ -38,6 +38,12 @@ export interface AccountLocation {
   onlineBookingEnabled: boolean;
   /** Whether a booking made from this branch's public link has to leave a deposit first. Off by default. */
   requireDepositOnline: boolean;
+  /**
+   * Whether clients with an email are reminded the day before and a
+   * couple of hours before their visit, and asked to confirm or cancel.
+   * On by default.
+   */
+  sendReminders: boolean;
   /**
    * Whether a customer booking online may ask for a particular barber.
    *
@@ -123,6 +129,8 @@ export interface LocationUpdateInput extends Partial<LocationInput> {
   status?: "active" | "inactive";
   /** The per-branch online-deposit switch — see AccountLocation.requireDepositOnline. */
   requireDepositOnline?: boolean;
+  /** The per-branch reminder switch — see AccountLocation.sendReminders. */
+  sendReminders?: boolean;
   /** Whether customers booking online may ask for a barber — see AccountLocation.barberChoice. */
   barberChoice?: "none" | "optional" | "required";
   /** The share of each barber's day kept for any-barber bookings, 0-80. */
@@ -154,7 +162,7 @@ export interface PlaceSuggestion {
 }
 
 /**
- * Type-ahead place search, proxied through igroom-backend (which holds
+ * Type-ahead place search, proxied through groomme-backend (which holds
  * the Mapbox token). Two steps: this returns candidates without
  * coordinates, then retrievePlace resolves the chosen one — both sharing
  * a `sessionToken` so Mapbox bills the whole type-ahead once rather than

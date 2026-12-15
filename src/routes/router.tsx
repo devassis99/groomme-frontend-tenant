@@ -4,7 +4,7 @@ import { ProtectedRoute } from "./ProtectedRoute";
 
 /**
  * Route-level code splitting via react-router's `lazy` field, same pattern
- * as igroom-frontend-bo's router.tsx — a visitor who only ever completes
+ * as groomme-frontend-bo's router.tsx — a visitor who only ever completes
  * signup never downloads the calendar/waitlist/settings bundles, and vice
  * versa for a returning shop owner who lands straight on /dashboard.
  */
@@ -18,7 +18,7 @@ export const router = createBrowserRouter([
     path: "/login",
     lazy: () => import("@/pages/LoginPage").then((m) => ({ Component: m.default })),
   },
-  // Where a back-office support link lands (see igroom-backend's
+  // Where a back-office support link lands (see groomme-backend's
   // modules/support-sessions). Outside ProtectedRoute because the visitor
   // has no session yet — the ticket in the URL fragment is what creates
   // one. With no ticket, this doubles as the "session ended" screen.

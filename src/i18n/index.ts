@@ -42,7 +42,7 @@ const DICTIONARIES: Record<Exclude<LocaleCode, "en">, () => Promise<{ default: M
   ar: () => import("./locales/ar.json"),
 };
 
-const STORAGE_KEY = "igroom-tenant-locale";
+const STORAGE_KEY = "groomme-tenant-locale";
 
 let current: Locale = LOCALES[0];
 let messages: Messages = {};

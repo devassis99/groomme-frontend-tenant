@@ -3,7 +3,7 @@ import type { BillingInterval } from "./billing-api";
 
 import { intlLocale } from "@/i18n";
 /**
- * igroom-backend's account-billing module — the Billing & Plan page's
+ * groomme-backend's account-billing module — the Billing & Plan page's
  * real data: the plan, the live Stripe subscription, usage against the
  * plan's cap, and every invoice. Invoice PDFs are served from our own S3
  * copy once an invoice settles (Stripe's links expire), so a download

@@ -8,7 +8,7 @@ const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element #root not found");
 const root = createRoot(rootElement);
 
-// Same startup-failure-visibility pattern as igroom-frontend-bo's main.tsx:
+// Same startup-failure-visibility pattern as groomme-frontend-bo's main.tsx:
 // App (and its import of src/lib/env.ts, which throws at module-evaluation
 // time on a missing/invalid env var) loads dynamically inside a try/catch
 // so a bad .env renders a readable message instead of a blank page.

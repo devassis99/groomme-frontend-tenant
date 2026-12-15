@@ -64,7 +64,7 @@ const RESOURCE_CARDS: ResourceCard[] = [
 /**
  * Home page's "Resources & Support" section — modeled on the reference
  * account app's card row, minus its "iClosed University" card (no course/
- * certification program exists for iGroom yet, so only Help Docs +
+ * certification program exists for GroomMe yet, so only Help Docs +
  * Contact Support ship).
  *
  * Both CTAs are disabled placeholders for now — same "disabled +

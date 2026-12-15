@@ -7,7 +7,7 @@ import { compression } from "vite-plugin-compression2";
 import { visualizer } from "rollup-plugin-visualizer";
 
 /**
- * Same build-scaling choices as igroom-frontend-bo (see its vite.config.ts
+ * Same build-scaling choices as groomme-frontend-bo (see its vite.config.ts
  * for the long-form rationale): manual vendor chunking so react/react-dom/
  * react-router aren't re-bundled with app code on every release, Brotli +
  * gzip pre-compression at build time, the bundle visualizer gated behind

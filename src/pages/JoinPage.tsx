@@ -39,7 +39,7 @@ const DEAD_LINK: Record<DeadLinkCode, { title: string; body: string }> = {
   LINK_USED: {
     title: t("This invite has already been used"),
     body: t(
-      "A shop has already signed up to iGroom with this link — each invite works once. If that was you, log in. If not, ask whoever sent it for a new one.",
+      "A shop has already signed up to GroomMe with this link — each invite works once. If that was you, log in. If not, ask whoever sent it for a new one.",
     ),
   },
   LINK_EXPIRED: {

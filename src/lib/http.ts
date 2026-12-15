@@ -25,7 +25,7 @@ export class ApiError extends Error {
  * ProtectedRoute listens and refetches /accounts/me, which brings up
  * VerifyEmailGate.
  */
-export const EMAIL_NOT_VERIFIED_EVENT = "igroom:email-not-verified";
+export const EMAIL_NOT_VERIFIED_EVENT = "groomme:email-not-verified";
 
 export interface RequestOptions extends Omit<RequestInit, "body"> {
   body?: unknown;
@@ -66,7 +66,7 @@ async function rawRequest<T>(path: string, options: RequestOptions = {}): Promis
   const payload = isJson ? await response.json().catch(() => undefined) : undefined;
 
   if (!response.ok) {
-    // igroom-backend's errorHandler (see error-handler.ts) always shapes
+    // groomme-backend's errorHandler (see error-handler.ts) always shapes
     // failures as `{ error: string }`, not `{ message: string }` — reading
     // the wrong key here meant every thrown ApiError fell back to the
     // generic "Request to ... failed" text below, silently swallowing
@@ -100,7 +100,7 @@ interface TokenPair {
 }
 
 /**
- * De-duped in-flight refresh — igroom-backend's POST /accounts/refresh
+ * De-duped in-flight refresh — groomme-backend's POST /accounts/refresh
  * (see accounts.service.ts's refreshSession) revokes the refresh token it's
  * handed the moment it's used, so two 401s landing at once (e.g.
  * ServicesPage's services + categories queries firing together) must share
@@ -129,8 +129,8 @@ function refreshTokens(): Promise<TokenPair> {
 
 /**
  * Bare fetch wrapper: base URL + JSON in/out + typed errors — identical
- * shape to igroom-frontend-bo's src/lib/http.ts, plus one thing bo doesn't
- * need: igroom-backend signs tenant access tokens with a 15-minute TTL
+ * shape to groomme-frontend-bo's src/lib/http.ts, plus one thing bo doesn't
+ * need: groomme-backend signs tenant access tokens with a 15-minute TTL
  * (see jwt.ts's ACCESS_TOKEN_TTL), so any session left open past that mark
  * used to have every account-authenticated call (services, availability,
  * ...) start failing with "Invalid or expired access token" until the

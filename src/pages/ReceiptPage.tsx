@@ -136,7 +136,7 @@ export function ReceiptPage() {
         onboarding.setAccountCreated();
         if (businessName) setNextRoute("/signup/availability");
       } catch (err) {
-        // igroom-backend's signup() throws a 409 ConflictError both for
+        // groomme-backend's signup() throws a 409 ConflictError both for
         // "email already exists" and "this checkout session was already
         // used" — the latter can legitimately happen on a reload of this
         // page after an earlier successful run, so point at logging in
@@ -228,7 +228,7 @@ export function ReceiptPage() {
           </h1>
           <p className="m-0 font-sans text-sm text-tn-muted-5">
             {t(
-              "Your iGroom account is ready. Next, a couple of quick details about your shop — then you can start taking bookings.",
+              "Your GroomMe account is ready. Next, a couple of quick details about your shop — then you can start taking bookings.",
             )}
           </p>
         </div>

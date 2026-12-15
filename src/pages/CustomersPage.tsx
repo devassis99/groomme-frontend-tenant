@@ -91,7 +91,7 @@ function formatLastVisit(iso: string | null): string {
 
 /**
  * Matches the mockup's T10c Customers table + T10d Customer Journey drawer,
- * backed by igroom-backend (see customers-api.ts). Paged server-side,
+ * backed by groomme-backend (see customers-api.ts). Paged server-side,
  * newest customer first; search and the filter chips run on the server
  * too, since a page only holds a slice of the list. The stat tiles are
  * account-wide whatever the table is showing.

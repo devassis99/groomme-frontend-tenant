@@ -90,7 +90,7 @@ export function LandingPage() {
       <section className="flex items-center gap-16 px-16 pb-14 pt-10">
         <div className="flex flex-1 flex-col gap-5">
           <h1 className="m-0 font-sans text-5xl font-semibold leading-tight text-tn-ink">
-            {t("List your shop on iGroom")}
+            {t("List your shop on GroomMe")}
           </h1>
           <p className="m-0 max-w-md font-sans text-lg leading-relaxed text-tn-muted-4">
             {t("Reach new clients, manage bookings and walk-ins, and get paid — all in one place.")}
@@ -134,7 +134,7 @@ export function LandingPage() {
 
       <footer className="px-16 pb-10">
         <Link to="/signup" className="font-sans text-xs text-tn-muted-6">
-          igroom.io/partners
+          groomme.io/partners
         </Link>
       </footer>
     </div>

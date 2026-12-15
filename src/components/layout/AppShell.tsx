@@ -77,7 +77,7 @@ const NAV_BANDS: Array<
     // what is pending, where it lands, what has been paid over. Two rows
     // under a register, "Payments" read as "where the takings live",
     // which is Register's job. It is also the opposite direction from
-    // Settings > Billing, the shop's own subscription to iGroom.
+    // Settings > Billing, the shop's own subscription to GroomMe.
     { to: "/customers", label: t("Customers"), icon: CustomersIcon, permission: "customers.view" },
     { to: "/analytics", label: t("Analytics"), icon: AnalyticsIcon, permission: "bookings.view" },
     { to: "/payouts", label: t("Payouts"), icon: PaymentsIcon, permission: "billing.view" },
@@ -306,7 +306,7 @@ function CollapsibleLabel({
 
 /**
  * Layout for every authenticated route — matches the mockup's sidebar
- * (T6–T12): iGroom wordmark, then the primary nav rows (9, after
+ * (T6–T12): GroomMe wordmark, then the primary nav rows (9, after
  * splitting the mockup's single T6 Owner Dashboard frame into Home +
  * Analytics — see HomePage.tsx's comment), then (pinned to the bottom)
  * What's New, Integrations (BUSINESS-plan badge) and the gear-icon
@@ -339,7 +339,7 @@ export function useAppChrome(): AppChrome {
 }
 
 /** Remembers the owner's collapse preference across reloads, same "just localStorage, no store needed for one boolean" call as sample-data.ts's peers. */
-const SIDEBAR_COLLAPSED_KEY = "igroom-sidebar-collapsed";
+const SIDEBAR_COLLAPSED_KEY = "groomme-sidebar-collapsed";
 
 export function AppShell() {
   const navigate = useNavigate();

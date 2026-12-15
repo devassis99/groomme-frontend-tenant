@@ -1,18 +1,18 @@
-# igroom-frontend-tenant
+# groomme-frontend-tenant
 
-React + TypeScript frontend for igroom **tenants** — shop owners who sign up, subscribe, and run
-their business (calendar, waitlist, staff, customers, payments) on iGroom. This is the
-customer-facing counterpart to `igroom-frontend-bo` (the platform's own back office): where `bo`
-is iGroom managing shops, `tenant` is a shop managing itself.
+React + TypeScript frontend for GroomMe **tenants** — shop owners who sign up, subscribe, and run
+their business (calendar, waitlist, staff, customers, payments) on GroomMe. This is the
+customer-facing counterpart to `groomme-frontend-bo` (the platform's own back office): where `bo`
+is GroomMe managing shops, `tenant` is a shop managing itself.
 
 ## Stack, and why
 
-Same stack as `igroom-frontend-bo`, for the same reasons (see that repo's README for the
-long-form rationale on each choice) — one mental model across every igroom frontend:
+Same stack as `groomme-frontend-bo`, for the same reasons (see that repo's README for the
+long-form rationale on each choice) — one mental model across every GroomMe frontend:
 
 | Concern            | Choice                                                                                                                |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Package manager    | **pnpm** — matches `igroom-backend` and `igroom-frontend-bo`.                                                         |
+| Package manager    | **pnpm** — matches `groomme-backend` and `groomme-frontend-bo`.                                                         |
 | Build tool         | **Vite** — native-ESM dev server, Rollup production build.                                                            |
 | Linting/formatting | **oxlint + oxfmt** — same configs as the other two repos.                                                             |
 | Language           | **TypeScript, strict** — `strict: true` + `noUncheckedIndexedAccess`.                                                 |
@@ -22,7 +22,7 @@ long-form rationale on each choice) — one mental model across every igroom fro
 | Styling            | **Tailwind CSS v4** — design tokens in `src/styles/index.css`.                                                        |
 | Tests              | **Vitest + Testing Library**.                                                                                         |
 
-One deliberate difference from `bo`: no `@react-oauth/google`. `igroom-backend`'s only auth system
+One deliberate difference from `bo`: no `@react-oauth/google`. `groomme-backend`'s only auth system
 (`src/modules/auth`) is Google OAuth + mandatory TOTP for pre-provisioned `bo_users` rows — it has
 no tenant/shop-owner signup or login endpoints at all. Wiring up a real Google button here would
 have nothing to authenticate against, so the "Sign up with Google" button on the signup screen is
@@ -30,7 +30,7 @@ present (matches the mockup) but disabled, with a tooltip explaining why.
 
 ## What's real vs. mocked
 
-**There is no tenant backend yet.** `igroom-backend` currently only has `auth` (for `bo_users`),
+**There is no tenant backend yet.** `groomme-backend` currently only has `auth` (for `bo_users`),
 `billing` (Stripe _platform_ products/prices), `roles`, and `users` — nothing for shops, bookings,
 staff, customers, services, or payments. So, same spirit as `bo`'s own "every number is
 illustrative" approach, but one step further back: there's no session to bootstrap on load either.
@@ -56,12 +56,12 @@ illustrative" approach, but one step further back: there's no session to bootstr
 
 `src/lib/http.ts`, `env.ts`, and `query-client.ts` are structured identically to `bo`'s, ready for
 a tenant API to be dropped in — every `SAMPLE_*`/hardcoded value in `src/lib/sample-data.ts` is
-meant to be replaced by a TanStack Query hook the moment `igroom-backend` has an endpoint for it.
+meant to be replaced by a TanStack Query hook the moment `groomme-backend` has an endpoint for it.
 
 ## Deviations from the mockup, and why
 
 - **Dashboard route is `/dashboard`, not `/`.** The mockup's own browser chrome shows
-  `igroom.io/dashboard` for the authenticated app and `igroom.io/partners` for the public landing
+  `groomme.io/dashboard` for the authenticated app and `groomme.io/partners` for the public landing
   page — so this isn't really a deviation, just making the two explicit instead of both wanting
   `/`.
 - **Integrations is a real route (`/integrations`, and `/settings/integrations`), not a
@@ -98,7 +98,7 @@ husky + lint-staged pre-commit pattern as `bo` and the backend.
 
 Every color/font value in `src/styles/index.css`'s `@theme` block is lifted directly from
 `Barbershop tenant webapp.dc.html` (this app's Claude Design mockup) — same `oklch()` numbers as
-`bo`'s own tokens (this is the same underlying iGroom brand), registered as `tn-*` Tailwind
+`bo`'s own tokens (this is the same underlying GroomMe brand), registered as `tn-*` Tailwind
 utilities (`bg-tn-surface`, `text-tn-gold`, ...) instead of scattered inline styles, so re-theming
 means editing one file.
 
@@ -111,7 +111,7 @@ and seat-upgrade flow (T12, T12-preview, T12b–T12l).
 
 ## Still to do
 
-- Wire every page's sample data up to real `igroom-backend` endpoints as those endpoints get
+- Wire every page's sample data up to real `groomme-backend` endpoints as those endpoints get
   built — there currently aren't any for tenants/shops. Each page is structured to swap a
   `SAMPLE_*`/hardcoded array for a TanStack Query hook in place.
 - A real tenant auth system on the backend (signup, login, session) — right now "signing up" only
@@ -158,7 +158,7 @@ Two details worth knowing:
 
 ## Support sessions
 
-`/support-session` is where a back-office support link lands (see igroom-backend's
+`/support-session` is where a back-office support link lands (see groomme-backend's
 `modules/support-sessions`). It reads a single-use ticket from the URL **fragment**, strips
 it from the address bar *before* the network call rather than after, and exchanges it for a
 read-only session. With no ticket in the URL the same route doubles as the "session ended"

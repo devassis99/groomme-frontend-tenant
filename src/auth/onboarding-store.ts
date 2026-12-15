@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { BillingCycle } from "@/lib/sample-data";
 import { t } from "@/i18n";
 
-/** A snapshot of the real igroom-backend price at the moment ChoosePlanPage's card was clicked — see billing-api.ts. */
+/** A snapshot of the real groomme-backend price at the moment ChoosePlanPage's card was clicked — see billing-api.ts. */
 export interface SelectedPlan {
   productId: string;
   key: string;
@@ -176,7 +176,7 @@ export const useOnboardingStore = create<OnboardingState>()(
       reset: () => set({ ...initialState }),
     }),
     {
-      name: "igroom-tenant-onboarding",
+      name: "groomme-tenant-onboarding",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         fullName: state.fullName,

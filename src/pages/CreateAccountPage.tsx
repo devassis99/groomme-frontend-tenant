@@ -175,7 +175,7 @@ export function CreateAccountPage() {
             </p>
             <p className="m-0 font-sans text-[14px] text-tn-muted-3">
               {t(
-                "This Google account already has an iGroom shop — open your authenticator app and enter the current code.",
+                "This Google account already has an GroomMe shop — open your authenticator app and enter the current code.",
               )}
             </p>
           </div>

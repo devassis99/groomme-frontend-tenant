@@ -3,7 +3,7 @@ import type { BillingCycle } from "./sample-data";
 
 import { intlLocale } from "@/i18n";
 /**
- * Talks to igroom-backend's public GET /billing/products (see
+ * Talks to groomme-backend's public GET /billing/products (see
  * products.service.ts's listCatalog) — the same catalog the back
  * office's Plans page manages (create/archive products & prices). No
  * auth required. ChoosePlanPage renders straight from this instead of a
@@ -47,7 +47,7 @@ export function getCatalog(): Promise<CatalogResponse> {
 
 /**
  * The tenant frontend's UI-friendly cadence names mapped onto the
- * backend's Stripe-ish billingInterval enum — mirrors igroom-backend's
+ * backend's Stripe-ish billingInterval enum — mirrors groomme-backend's
  * accounts.service.ts BILLING_CYCLE_TO_INTERVAL. Kept here rather than
  * re-exported from there since this is a browser bundle, not a shared
  * package.
@@ -88,7 +88,7 @@ export function centsToDollars(cents: number): string {
 
 /**
  * What a back-office "Copy"-ed signup link sells — read by JoinPage and
- * by ChoosePlanPage's linked-plan view (igroom-backend's public GET
+ * by ChoosePlanPage's linked-plan view (groomme-backend's public GET
  * /billing/signup-links/:token). The link, not the visitor, decides the
  * plan: everything here is display, and the backend charges the link's
  * own price whatever the browser sends.

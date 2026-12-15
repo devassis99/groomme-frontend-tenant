@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /services module (see services.service.ts) —
+ * Talks to groomme-backend's /services module (see services.service.ts) —
  * the T9 Services table + T9b Add/Edit Service modal, plus the
  * "Categories" management modal. Every route requires a bearer token —
  * requireAccountAuth derives accountId/locationId from it server-side,

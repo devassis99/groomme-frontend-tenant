@@ -9,7 +9,7 @@ import { t } from "@/i18n";
  * Titled "Payouts" since the register shipped. "Payments" sitting two
  * rows under a till read as "where the takings are", which is Register's
  * job, and it is also the opposite direction from Settings > Billing —
- * that is the shop's own subscription to iGroom. The file keeps its name;
+ * that is the shop's own subscription to GroomMe. The file keeps its name;
  * the route is /payouts with /payments forwarding.
  */
 export function PaymentsPage() {

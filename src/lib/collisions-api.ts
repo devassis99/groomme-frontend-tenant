@@ -1,7 +1,7 @@
 import { request, ApiError } from "./http";
 
 /**
- * The overlap guard (igroom-backend's shared/collision.ts).
+ * The overlap guard (groomme-backend's shared/collision.ts).
  *
  * Two shops' hours are only comparable as instants — "Thu 11:00" in
  * London and "Thu 16:00" in Lahore look like different halves of a day

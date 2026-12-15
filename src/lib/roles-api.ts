@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /staff/roles module (see staff-roles.service.ts)
+ * Talks to groomme-backend's /staff/roles module (see staff-roles.service.ts)
  * — the "Manage roles & permissions" screen linked from Staff Management.
  * Every route requires a bearer token, gated server-side by the caller's
  * own roles.view/roles.manage permission (requireAccountPermission) —

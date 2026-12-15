@@ -28,7 +28,7 @@ const CATEGORIES = ["Barbershop", "Hair Salon", "Nails", "Spa"];
  * It also names the first location on its own ("Downtown"), not after
  * the business: the booking link is <business>/<location>, and a first
  * branch that took the business name made every link read
- * igroom.io/the-gentry/the-gentry.
+ * groomme.io/the-gentry/the-gentry.
  *
  * A signed-in owner whose shop still has no name is sent back here from
  * anywhere in the app (ProtectedRoute), so it can't be skipped by closing

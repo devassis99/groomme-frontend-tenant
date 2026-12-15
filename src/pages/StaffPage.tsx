@@ -54,7 +54,7 @@ function ratingLabel(rating: number | null): string {
 
 /**
  * Matches the mockup's T10 Staff frame: roster strip, team stats, and the
- * performance table — now backed by real igroom-backend data (see
+ * performance table — now backed by real groomme-backend data (see
  * staff-api.ts's getStaffPerformance) instead of sample-data.ts's static
  * STAFF list. Every number here (bookings/hours/sales/avg ticket) comes
  * from this calendar month's real bookings; utilization additionally

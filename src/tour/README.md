@@ -5,7 +5,7 @@ one thing is lit up, and a card next to it says what that thing is for. Skip,
 Back, Next, a step counter, and the occasional pro tip.
 
 It is this app's user-facing documentation, and it lives next to the app so it
-can't drift from it. The customer app (`igroom-frontend-marketplace-app`) has
+can't drift from it. The customer app (`groomme-frontend-marketplace-app`) has
 the same system with its own content — the engine files are deliberately near
 enough to diff.
 
@@ -21,7 +21,7 @@ A tour ends when somebody finishes it, skips it, presses Escape, or clicks the
 dimmed area, and any of those mean "don't show me this again". Navigating away
 mid-tour does **not**: the tour closes unseen and waits for the next visit.
 
-What the browser remembers (`localStorage`, `igroom.tenant.tours.v1`) is which
+What the browser remembers (`localStorage`, `groomme.tenant.tours.v1`) is which
 tours have been seen and whether tips are switched on. It is per-browser, not
 per-account — worth knowing on a shared front-desk machine, and said out loud on
 the settings card. Which tour is open and which step it is on is never

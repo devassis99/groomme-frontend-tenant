@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /billing/payment-methods module (see
+ * Talks to groomme-backend's /billing/payment-methods module (see
  * payment-methods.service.ts) — the T12g Billing & Plan page's "Payment
  * method" section. Every route requires a bearer token and the
  * billing.view / billing.manage permissions; accountId is derived from
@@ -14,7 +14,7 @@ import { request } from "./http";
  */
 
 export interface PaymentMethod {
-  /** igroom's own row id (a uuid), not the Stripe `pm_...` id — that stays server-side. */
+  /** GroomMe's own row id (a uuid), not the Stripe `pm_...` id — that stays server-side. */
   id: string;
   /** Lowercase Stripe brand slug — "visa", "mastercard", "amex", … */
   brand: string;

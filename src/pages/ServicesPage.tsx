@@ -90,7 +90,7 @@ function downloadServicesCsv(rows: Service[]) {
 
 const GRID_COLUMNS = t("40px 1.7fr 0.9fr 0.8fr 1.2fr 0.9fr 1.1fr 0.9fr 40px");
 
-/** Matches the mockup's T9 Services table + T9b Add/Edit Service modal, now backed by real igroom-backend data (see services-api.ts) instead of a static list. */
+/** Matches the mockup's T9 Services table + T9b Add/Edit Service modal, now backed by real groomme-backend data (see services-api.ts) instead of a static list. */
 export function ServicesPage() {
   const accessToken = useAuthStore((s) => s.accessToken);
   const queryClient = useQueryClient();

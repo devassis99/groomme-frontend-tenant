@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /customers module (see customers.service.ts) —
+ * Talks to groomme-backend's /customers module (see customers.service.ts) —
  * T10c's Customers table + stat tiles and T10d's Customer Journey drawer.
  * Every route requires a bearer token — requireAccountAuth derives
  * accountId from it server-side, same pattern as staff-api.ts/

@@ -550,6 +550,12 @@ function DetailsTab({
             accessToken={accessToken}
             onSaved={onSaved}
           />
+          <RemindersCard
+            location={location}
+            canManage={canManage}
+            accessToken={accessToken}
+            onSaved={onSaved}
+          />
         </div>
       </div>
     </div>
@@ -575,7 +581,7 @@ function Figure({ value, label }: { value: string; label: string }) {
  * The link is now the shop's own slug rather than the location uuid it
  * used to be. That matters beyond tidiness: this string ends up in an
  * Instagram bio and on a Google listing, where it is read by people and
- * outlives anything we control. "igroom.io/thegentry" is something an
+ * outlives anything we control. "groomme.io/thegentry" is something an
  * owner will happily paste and a customer can type off a poster; a uuid
  * is neither.
  */
@@ -632,6 +638,65 @@ function OnlineDepositCard({
         {location.requireDepositOnline
           ? t("A card is taken before the slot is held. Fewer no-shows — and fewer bookings.")
           : t("Customers book with a name and a number, and pay at the shop.")}
+      </p>
+      {error && <p className="m-0 font-sans text-[12px] text-tn-danger">{error}</p>}
+    </div>
+  );
+}
+
+/**
+ * Whether this branch's clients are reminded before their visit.
+ *
+ * The other half of the deposit question above, and the one most shops
+ * should answer first: instead of asking a stranger for money, ask them —
+ * the day before and a couple of hours before — whether they're still
+ * coming. They confirm or cancel with one tap, and the calendar shows who
+ * said yes. On by default, because it costs the client nothing.
+ *
+ * A switch rather than a given because some shops already text their own
+ * reminders, and a client asked twice by two different senders is a
+ * client who starts ignoring both.
+ *
+ * Saved on its own, like the deposit switch, for the same reason.
+ */
+function RemindersCard({
+  location,
+  canManage,
+  accessToken,
+  onSaved,
+}: {
+  location: AccountLocation;
+  canManage: boolean;
+  accessToken: string;
+  onSaved: () => void;
+}) {
+  const [error, setError] = useState<string | null>(null);
+  const save = useMutation({
+    mutationFn: (next: boolean) =>
+      updateLocation(accessToken, location.id, { sendReminders: next }),
+    onSuccess: () => {
+      setError(null);
+      onSaved();
+    },
+    onError: (err: unknown) =>
+      setError(err instanceof Error ? err.message : t("Couldn’t save that — try again.")),
+  });
+
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl border border-tn-border bg-tn-surface px-4 py-3.5">
+      <p className="m-0 font-sans text-xs font-semibold text-tn-ink">{t("Reminders")}</p>
+      <Toggle
+        checked={location.sendReminders}
+        disabled={!canManage || save.isPending}
+        onChange={(next) => save.mutate(next)}
+        label={t("Remind clients before their visit")}
+      />
+      <p className="m-0 font-sans text-[12px] leading-relaxed text-tn-muted-5">
+        {location.sendReminders
+          ? t(
+              "Clients with an email get a reminder the day before and 2 hours before, and confirm or cancel with one tap. The calendar shows who said yes.",
+            )
+          : t("No reminders go out from this branch.")}
       </p>
       {error && <p className="m-0 font-sans text-[12px] text-tn-danger">{error}</p>}
     </div>

@@ -1,7 +1,7 @@
 import { request } from "./http";
 
 /**
- * Talks to igroom-backend's /waitlist module — the front desk's own view
+ * Talks to groomme-backend's /waitlist module — the front desk's own view
  * of the walk-in queue (see waitlist.service.ts there).
  *
  * Its consumer-facing counterpart is /app/waitlist, which the customer's

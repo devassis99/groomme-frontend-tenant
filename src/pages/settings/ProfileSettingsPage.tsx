@@ -86,7 +86,7 @@ export function ProfileSettingsPage() {
           </Button>
         </div>
         <p className="m-0 -mt-2 font-sans text-xs text-tn-muted-5">
-          {t("What customers see on the iGroom app when they find your shop.")}
+          {t("What customers see on the GroomMe app when they find your shop.")}
         </p>
 
         <ImageUpload

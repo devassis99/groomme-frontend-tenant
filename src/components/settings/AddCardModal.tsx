@@ -79,7 +79,7 @@ function CardForm({ onDone }: { onDone: () => void }) {
       await queryClient.invalidateQueries({ queryKey: ["payment-methods"] });
       setError(
         t(
-          "Your card was saved with Stripe, but igroom couldn't record it: {{value}}. Reload this page — it reconciles automatically.",
+          "Your card was saved with Stripe, but GroomMe couldn't record it: {{value}}. Reload this page — it reconciles automatically.",
           { value: err instanceof Error ? err.message : t("unknown error") },
         ),
       );
@@ -167,7 +167,7 @@ export function AddCardModal({ open, onClose }: AddCardModalProps) {
         {clientSecret && (
           <>
             <p className="m-0 font-sans text-xs text-tn-muted-5">
-              {t("Card details go straight to Stripe — they never touch igroom’s servers.")}
+              {t("Card details go straight to Stripe — they never touch GroomMe’s servers.")}
             </p>
             {/*
               Keyed by the secret so a fresh intent remounts Elements

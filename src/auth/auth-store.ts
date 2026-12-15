@@ -6,12 +6,12 @@ interface AuthState {
   /**
    * "unknown" for one tick on first mount so route guards can avoid a
    * login-screen flash while zustand/persist rehydrates from storage —
-   * same shape as igroom-frontend-bo's status field.
+   * same shape as groomme-frontend-bo's status field.
    */
   status: "unknown" | "authenticated" | "anonymous";
   owner: OwnerAccount | null;
   /**
-   * Real session tokens from igroom-backend's /accounts endpoints (see
+   * Real session tokens from groomme-backend's /accounts endpoints (see
    * src/lib/accounts-api.ts) — no longer a client-only mock. accessToken
    * is short-lived (15m); refreshToken rotates via POST /accounts/refresh.
    * Persisting both to localStorage (via `persist` below) is a dev-app
@@ -127,7 +127,7 @@ export const useAuthStore = create<AuthState>()(
         }),
     }),
     {
-      name: "igroom-tenant-session",
+      name: "groomme-tenant-session",
       partialize: (state) => ({
         owner: state.owner,
         accessToken: state.accessToken,

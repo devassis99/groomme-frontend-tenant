@@ -9,7 +9,7 @@ interface PreviewAsCustomerModalProps {
   onClose: () => void;
 }
 
-/** Matches the mockup's T12-preview "Preview as Customer" frame — what shoppers see on the iGroom app. */
+/** Matches the mockup's T12-preview "Preview as Customer" frame — what shoppers see on the GroomMe app. */
 export function PreviewAsCustomerModal({ open, onClose }: PreviewAsCustomerModalProps) {
   const owner = useAuthStore((s) => s.owner);
 

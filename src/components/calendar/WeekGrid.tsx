@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { ArrivedDot } from "@/components/calendar/ArrivedDot";
+import { ReplyMark } from "@/components/calendar/ReplyMark";
 import { useAnchoredPanel } from "@/components/ui/use-anchored-panel";
 import type { Booking } from "@/lib/bookings-api";
 import {
@@ -413,6 +414,7 @@ function StackCards({
             showing who it is. */}
         <span className="flex items-baseline gap-1 truncate font-sans text-[12px] font-semibold text-tn-ink">
           <ArrivedDot checkedInAt={lead.checkedInAt} />
+          <ReplyMark booking={lead} />
           <span className="truncate">{lead.customerName}</span>
         </span>
         {height >= MIN_CARD_PX + 12 && (
@@ -553,6 +555,7 @@ function StackPopover({
               <span className="flex min-w-0 flex-col">
                 <span className="truncate font-sans text-[12px] font-semibold text-tn-ink">
                   <ArrivedDot checkedInAt={booking.checkedInAt} />
+                  <ReplyMark booking={booking} />
                   {booking.customerName}
                 </span>
                 <span className="truncate font-sans text-[11px] text-tn-muted-5">

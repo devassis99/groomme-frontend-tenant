@@ -275,7 +275,7 @@ function TabPanel({ children }: { children: ReactNode }) {
  * folded into this same page as a second tab — Members and Roles share
  * one screen with one menu selector switching both the table below and
  * the "+ New Member"/"+ New Role" action, rather than Roles living behind
- * a standalone route. Both are backed by real igroom-backend data (see
+ * a standalone route. Both are backed by real groomme-backend data (see
  * staff-api.ts / roles-api.ts).
  */
 export function StaffManagementPage() {
